@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f0faf3">
+<title>Rifa K&B</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:       #3dba6c;
+    --green-light: #e6f7ed;
+    --green-mid:   #b6e8c8;
+    --green-dark:  #2a9456;
+    --green-soft:  #f0faf3;
+    --white:       #ffffff;
+    --text:        #1a2e22;
+    --text-mid:    #4a6b56;
+    --text-light:  #88a894;
+    --border:      #d0ead9;
+    --shadow:      rgba(61,186,108,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--green-soft);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background circles */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(61,186,108,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    left: -60px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(61,186,108,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px env(safe-area-inset-bottom, 0px); }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 52px 0 28px;
+    text-align: center;
+  }
+
+  .logo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 7px 18px 7px 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .logo-dot {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .logo-pill span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-mid);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 16vw, 80px);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--text);
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+
+  .title .amp {
+    color: var(--green);
+    font-style: italic;
+  }
+
+  .title-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* ── PRIZE CARD ── */
+  .prize-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 24px var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .prize-icon {
+    width: 52px; height: 52px;
+    background: var(--green-light);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .prize-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .prize-info p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  .prize-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 4px;
+  }
+
+  /* ── PRICE BANNER ── */
+  .price-banner {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border-radius: 18px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 24px rgba(61,186,108,0.3);
+  }
+
+  .price-banner .label {
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .price-banner .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .price-banner .ticket-icon {
+    font-size: 32px;
+    opacity: 0.9;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    flex-shrink: 0;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--text-mid);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .filter-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(61,186,108,0.3);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
+  .legend-dot {
+    width: 16px; height: 16px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .ld-free  { background: var(--white); border: 1.5px solid var(--border); }
+  .ld-sel   { background: var(--green); }
+  .ld-sold  { background: var(--green-light); }
+  .ld-mine  { background: linear-gradient(135deg, #3dba6c, #2a9456); }
+
+  /* ── NUMBERS GRID ── */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+    margin-bottom: 120px;
+  }
+
+  .num-btn {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px var(--shadow);
+    -webkit-appearance: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .num-btn:active:not(.sold):not(.my-number) {
+    transform: scale(0.9);
+  }
+
+  .num-btn.selected {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    transform: scale(1.06);
+    box-shadow: 0 4px 18px rgba(61,186,108,0.4);
+  }
+
+  .num-btn.sold {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+    color: var(--green-mid);
+    cursor: not-allowed;
+    font-size: 13px;
+  }
+
+  .num-btn.my-number {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border-color: transparent;
+    color: #fff;
+    cursor: default;
+    box-shadow: 0 4px 16px rgba(61,186,108,0.35);
+  }
+
+  .num-btn.my-number::after {
+    content: '★';
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 8px;
+    opacity: 0.7;
+  }
+
+  /* ── CART BAR ── */
+  .cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: 12px 16px max(16px, env(safe-area-inset-bottom, 16px));
+    background: linear-gradient(to top, var(--white) 60%, rgba(255,255,255,0));
+    z-index: 100;
+    transform: translateY(120%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cart-bar.visible { transform: translateY(0); }
+
+  .cart-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border: none;
+    border-radius: 18px;
+    padding: 16px 24px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(61,186,108,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-appearance: none;
+  }
+
+  .cart-btn .cart-left { display: flex; align-items: center; gap: 10px; }
+  .cart-btn .cart-count {
+    background: rgba(255,255,255,0.25);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .cart-btn .cart-total { font-size: 14px; opacity: 0.9; }
+  .cart-btn .arrow { font-size: 18px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,46,34,0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--white);
+    border-radius: 28px 28px 0 0;
+    padding: 8px 20px max(28px, env(safe-area-inset-bottom, 28px));
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 12px auto 20px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .modal-sub {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  .total-box {
+    background: var(--green-light);
+    border: 1.5px solid var(--green-mid);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .total-box .total-label { font-size: 13px; font-weight: 600; color: var(--text-mid); }
+  .total-box .total-val { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; color: var(--green-dark); }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"], input[type="tel"] {
+    width: 100%;
+    background: var(--green-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 16px;
+    -webkit-appearance: none;
+  }
+
+  input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(61,186,108,0.12);
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(61,186,108,0.3);
+    -webkit-appearance: none;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:active { opacity: 0.85; }
+
+  .btn-secondary {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    -webkit-appearance: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:active { border-color: var(--green); color: var(--green); }
+
+  /* ── PIX ── */
+  .pix-card {
+    background: var(--green-soft);
+    border: 2px dashed var(--green-mid);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin: 16px 0;
+  }
+
+  .pix-card .pix-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .pix-key-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    word-break: break-all;
+  }
+
+  .pix-bank {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .pix-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .copy-btn {
+    background: var(--white);
+    border: 1.5px solid var(--green-mid);
+    color: var(--green-dark);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    -webkit-appearance: none;
+  }
+
+  .copy-btn:active { background: var(--green-light); }
+
+  .steps {
+    background: var(--green-soft);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .steps-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .step-num {
+    background: var(--green);
+    color: #fff;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SUCCESS ── */
+  .success-icon-wrap {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .success-icon-circle {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 8px 30px rgba(61,186,108,0.35);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .success-sub {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .my-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .my-chip {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(61,186,108,0.3);
+  }
+
+  .info-box {
+    background: var(--green-light);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-mid);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .info-box strong { color: var(--green-dark); }
+
+  .btn-wa {
+    width: 100%;
+    background: #25D366;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    -webkit-appearance: none;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-wa:active { opacity: 0.85; }
+
+  /* Animate numbers in on load */
+  .num-btn {
+    animation: fadeSlide 0.3s ease both;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .num-btn:nth-child(5n+1)  { animation-delay: 0.02s; }
+  .num-btn:nth-child(5n+2)  { animation-delay: 0.04s; }
+  .num-btn:nth-child(5n+3)  { animation-delay: 0.06s; }
+  .num-btn:nth-child(5n+4)  { animation-delay: 0.08s; }
+  .num-btn:nth-child(5n+5)  { animation-delay: 0.10s; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-pill">
+      <div class="logo-dot">🎟️</div>
+      <span>Rifa Oficial</span>
+    </div>
+
+    <div class="title">K <span class="amp">&</span> B</div>
+    <div class="title-sub">Rifa Online</div>
+
+    <div class="prize-card">
+      <div class="prize-icon">🏆</div>
+      <div class="prize-info">
+        <h2 id="prize-name">AIRFRAYER
+        </h2>
+        <p id="prize-desc">Sorteio em 01/04/2025</p>
+      </div>
+      <div class="prize-badge">Em breve</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="total-count">100</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="sold-count">0</div>
+        <div class="stat-label">Vendidos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="free-count">100</div>
+        <div class="stat-label">Livres</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRICE BANNER -->
+  <div class="price-banner">
+    <div>
+      <div class="label">Valor por número</div>
+      <div class="value">R$ <span id="ticket-price">20,00</span></div>
+    </div>
+    <div class="ticket-icon">🎟️</div>
+  </div>
+
+  <!-- NUMBERS SECTION -->
+  <div class="section-head">
+    <div class="section-title">Seus números</div>
+    <div class="section-count" id="sel-count-label">0 selecionados</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot ld-free"></div>Livre</div>
+    <div class="legend-item"><div class="legend-dot ld-sel"></div>Selecionado</div>
+    <div class="legend-item"><div class="legend-dot ld-sold"></div>Vendido</div>
+    <div class="legend-item"><div class="legend-dot ld-mine"></div>Meu</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterNumbers('all', this)">Todos</button>
+    <button class="filter-btn" onclick="filterNumbers('free', this)">Disponíveis</button>
+    <button class="filter-btn" onclick="filterNumbers('sold', this)">Vendidos</button>
+    <button class="filter-btn" onclick="filterNumbers('mine', this)">Meus</button>
+  </div>
+
+  <div class="numbers-grid" id="numbers-grid"></div>
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cart-bar">
+  <button class="cart-btn" onclick="openModal('info')">
+    <div class="cart-left">
+      <div class="cart-count" id="cart-count">0</div>
+      <div>Finalizar pedido</div>
+    </div>
+    <div style="text-align:right">
+      <div class="cart-total" id="cart-total">R$ 0,00</div>
+      <div class="arrow">→</div>
+    </div>
+  </button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalIfOutside(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-handle"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ⚙️ CONFIGURAÇÕES — edite aqui!
+// ============================================================
+const CONFIG = {
+  totalNumbers: 100,
+  ticketPrice: 20,
+  prizeName: 'airfrayer',
+  prizeDesc: 'Sorteio em 01/08/2026 ',
+  pixKey: '56183459860',
+  pixName: 'K & B Rifas',
+  pixBank: 'santander',
+  organizerPhone: '11999999999',
+};
+// ============================================================
+
+const STORAGE_SOLD = 'rifakb_sold_v1';
+const STORAGE_MINE = 'rifakb_mine_v1';
+
+let selected   = [];
+let soldData   = {};
+let myNumbers  = [];
+let buyerName  = '';
+let buyerPhone = '';
+
+function loadData() {
+  try { soldData  = JSON.parse(localStorage.getItem(STORAGE_SOLD) || '{}'); } catch { soldData = {}; }
+  try { myNumbers = JSON.parse(localStorage.getItem(STORAGE_MINE) || '[]'); } catch { myNumbers = []; }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_SOLD, JSON.stringify(soldData));
+  localStorage.setItem(STORAGE_MINE, JSON.stringify(myNumbers));
+}
+
+function buildGrid() {
+  const grid = document.getElementById('numbers-grid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= CONFIG.totalNumbers; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.id = `n${i}`;
+    btn.dataset.n = i;
+    btn.textContent = String(i).padStart(2, '0');
+
+    if (myNumbers.includes(i)) {
+      btn.classList.add('my-number');
+    } else if (soldData[i]) {
+      btn.classList.add('sold');
+    } else {
+      btn.addEventListener('click', () => toggle(i));
+    }
+    grid.appendChild(btn);
+  }
+  updateStats();
+  updateCart();
+  applyConfig();
+}
+
+function toggle(n) {
+  const btn = document.getElementById(`n${n}`);
+  const idx = selected.indexOf(n);
+  if (idx > -1) {
+    selected.splice(idx, 1);
+    btn.classList.remove('selected');
+  } else {
+    selected.push(n);
+    btn.classList.add('selected');
+  }
+  updateCart();
+}
+
+function updateCart() {
+  const bar = document.getElementById('cart-bar');
+  const cnt = document.getElementById('cart-count');
+  const tot = document.getElementById('cart-total');
+  const lbl = document.getElementById('sel-count-label');
+  cnt.textContent = selected.length;
+  const total = (selected.length * CONFIG.ticketPrice).toFixed(2).replace('.', ',');
+  tot.textContent = `R$ ${total}`;
+  lbl.textContent = `${selected.length} selecionado${selected.length !== 1 ? 's' : ''}`;
+  selected.length > 0 ? bar.classList.add('visible') : bar.classList.remove('visible');
+}
+
+function updateStats() {
+  const sold = Object.keys(soldData).length;
+  document.getElementById('total-count').textContent = CONFIG.totalNumbers;
+  document.getElementById('sold-count').textContent  = sold;
+  document.getElementById('free-count').textContent  = CONFIG.totalNumbers - sold;
+}
+
+function applyConfig() {
+  document.getElementById('prize-name').textContent  = CONFIG.prizeName;
+  document.getElementById('prize-desc').textContent  = CONFIG.prizeDesc;
+  document.getElementById('ticket-price').textContent = CONFIG.ticketPrice.toFixed(2).replace('.', ',');
+}
+
+function filterNumbers(type, el) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  for (let i = 1; i <= CONFIG.totalNumbers; i++) {
+    const btn = document.getElementById(`n${i}`);
+    if (!btn) continue;
+    const mine = myNumbers.includes(i);
+    const sold = !!soldData[i];
+    if (type === 'all')  btn.style.display = '';
+    if (type === 'free') btn.style.display = (!sold && !mine) ? '' : 'none';
+    if (type === 'sold') btn.style.display = sold ? '' : 'none';
+    if (type === 'mine') btn.style.display = mine ? '' : 'none';
+  }
+}
+
+// ── MODAL ──
+function openModal(screen) {
+  document.getElementById('modal-overlay').classList.add('open');
+  renderModal(screen);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function closeModalIfOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function renderModal(screen) {
+  const c = document.getElementById('modal-content');
+  if (screen === 'info') c.innerHTML = `<div class="modal-handle"></div>${infoHTML()}`;
+  if (screen === 'pix')  c.innerHTML = `<div class="modal-handle"></div>${pixHTML()}`;
+  if (screen === 'done') c.innerHTML = `<div class="modal-handle"></div>${successHTML()}`;
+}
+
+function fmt(n) { return String(n).padStart(2, '0'); }
+function fmtMoney(n) { return `R$ ${(n).toFixed(2).replace('.',',')}` }
+
+function infoHTML() {
+  const total = selected.length * CONFIG.ticketPrice;
+  const chips = selected.map(n => `<span class="chip">${fmt(n)}</span>`).join('');
+  return `
+    <div class="modal-title">Seus dados</div>
+    <div class="modal-sub">Informe para reservar os números</div>
+    <div class="chips-row">${chips}</div>
+    <div class="total-box">
+      <span class="total-label">Total a pagar</span>
+      <span class="total-val">${fmtMoney(total)}</span>
+    </div>
+    <label class="field-label">Nome completo</label>
+    <input type="text" id="inp-name" placeholder="Ex: Maria da Silva" value="${buyerName}" autocomplete="name">
+    <label class="field-label">WhatsApp / Telefone</label>
+    <input type="tel" id="inp-phone" placeholder="(11) 99999-9999" value="${buyerPhone}" autocomplete="tel">
+    <button class="btn-primary" onclick="goPix()">Continuar para o PIX →</button>
+    <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+  `;
+}
+
+function goPix() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  if (!name)  { alert('Por favor, informe seu nome!'); return; }
+  if (!phone) { alert('Por favor, informe seu telefone!'); return; }
+  buyerName  = name;
+  buyerPhone = phone;
+  renderModal('pix');
+}
+
+function pixHTML() {
+  const total = selected.length * CONFIG.ticketPrice;
+  return `
+    <div class="modal-title">Pagamento PIX</div>
+    <div class="modal-sub">Pague e clique em "Já paguei!"</div>
+    <div class="pix-card">
+      <div class="pix-label">Chave PIX</div>
+      <div class="pix-key-display">${CONFIG.pixKey}</div>
+      <div class="pix-bank">${CONFIG.pixName} • ${CONFIG.pixBank}</div>
+      <div class="pix-amount">${fmtMoney(total)}</div>
+      <button class="copy-btn" onclick="copyKey()">📋 Copiar chave</button>
+    </div>
+    <div class="steps">
+      <div class="steps-title">Como pagar</div>
+      <div class="step"><div class="step-num">1</div>Abra o app do seu banco</div>
+      <div class="step"><div class="step-num">2</div>Vá em <strong>PIX → Pagar</strong></div>
+      <div class="step"><div class="step-num">3</div>Cole a chave: <strong>${CONFIG.pixKey}</strong></div>
+      <div class="step"><div class="step-num">4</div>Digite o valor: <strong>${fmtMoney(total)}</strong></div>
+      <div class="step"><div class="step-num">5</div>No campo mensagem, coloque seu nome</div>
+      <div class="step"><div class="step-num">6</div>Confirme e toque em <strong>"Já paguei!"</strong></div>
+    </div>
+    <button class="btn-primary" onclick="confirmPayment()">✅ Já paguei!</button>
+    <button class="btn-secondary" onclick="renderModal('info')">← Voltar</button>
+  `;
+}
+
+function copyKey() {
+  navigator.clipboard.writeText(CONFIG.pixKey).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ Copiado!';
+    setTimeout(() => btn.innerHTML = '📋 Copiar chave', 2000);
+  });
+}
+
+function confirmPayment() {
+  selected.forEach(n => {
+    soldData[n] = { name: buyerName, phone: buyerPhone };
+    if (!myNumbers.includes(n)) myNumbers.push(n);
+  });
+  saveData();
+  selected = [];
+  buildGrid();
+  renderModal('done');
+}
+
+function successHTML() {
+  const numsDisplay = myNumbers.map(n => `<span class="my-chip">${fmt(n)}</span>`).join('');
+  const msg = encodeURIComponent(`Olá! Acabei de fazer o PIX da Rifa K&B.\nMeu nome: ${buyerName}\nMeus números: ${myNumbers.map(n=>fmt(n)).join(', ')}`);
+  const wa = `https://wa.me/55${CONFIG.organizerPhone.replace(/\D/g,'')}?text=${msg}`;
+  return `
+    <div class="success-icon-wrap"><div class="success-icon-circle">🎉</div></div>
+    <div class="success-title">Parabéns!</div>
+    <div class="success-sub">Seus números foram reservados com sucesso, ${buyerName.split(' ')[0]}!</div>
+    <div class="my-chips">${numsDisplay}</div>
+    <div class="info-box">
+      <strong>📲 Importante:</strong> Envie o comprovante do PIX para o organizador pelo WhatsApp para confirmar sua participação no sorteio!
+    </div>
+    <a class="btn-wa" href="${wa}" target="_blank">
+      <span>📲</span> Enviar comprovante no WhatsApp
+    </a>
+    <button class="btn-secondary" onclick="closeModal()">Fechar</button>
+  `;
+}
+
+// ── INIT ──
+loadData();
+buildGrid();
+</script>
+</body>
+</html>
